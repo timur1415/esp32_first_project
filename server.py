@@ -13,11 +13,13 @@ client = OpenAI(
 
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
+        question = input("Введите вопрос: ")
         try:
             response = client.chat.completions.create(
                 model="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
                 messages=[
-                    {"role": "user", "content": "Привет! Представься."}
+                    {"role": "system", "content": "ты карманный ии помошьник, твоё дело отвечать быстро четко и ОЧЕНЬ ОЧЕНЬ  КРАТКО так как маленький дисплэй и твой ответ не помещается полностью"},
+                    {"role": "user", "content": question}
                 ],
             )
             answer = response.choices[0].message.content
@@ -30,6 +32,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
+            print("Ответ:", answer)
         except APIError as error:
             print("Ошибка OpenRouter:", error)
             self.send_error(502, "OpenRouter error")
